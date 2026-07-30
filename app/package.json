@@ -1,0 +1,38 @@
+{
+  "name": "bounded-memory-core",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "description": "Human-governed agent memory for scouting.",
+  "scripts": {
+    "dev": "node --import tsx src/local-server.ts",
+    "dev:db": "node --env-file=.env.local --import tsx src/local-server.ts",
+    "build:lambda": "node scripts/build-lambda.mjs",
+    "smoke:lambda": "node scripts/smoke-lambda-package.mjs",
+    "package:lambda": "npm run build:lambda && npm run smoke:lambda && powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/package-lambda.ps1",
+    "check": "tsc --noEmit",
+    "test": "vitest run tests",
+    "db:configure": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/configure-database.ps1",
+    "db:configure-runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/configure-lambda-runtime.ps1",
+    "db:migrate": "node --env-file=.env.local --import tsx src/database/migrate.ts",
+    "db:grant-runtime": "node --env-file=.env.local --import tsx src/database/grant-runtime.ts",
+    "db:smoke-runtime": "node --env-file=.env.lambda.local --import tsx src/database/smoke-runtime.ts",
+    "db:smoke": "node --env-file=.env.local --import tsx src/database/smoke.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1097.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.162",
+    "@types/node": "^24.1.0",
+    "@types/pg": "^8.15.5",
+    "esbuild": "^0.28.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

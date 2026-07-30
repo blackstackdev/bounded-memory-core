@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bounded Memory Core - human-governed agent memory for scouting."
+    />
+    <title>Bounded Memory Core</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">BOUNDED MEMORY CORE</p>
+          <h1>Plan with evidence.<br />Remember with permission.</h1>
+          <p class="lede">
+            A bounded hackathon prototype using fictional troop data only.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="status-dot"></span>
+          <span id="persistence-status">Checking persistence…</span>
+        </div>
+      </header>
+
+      <section class="context-panel" aria-labelledby="why-memory-title">
+        <div class="context-heading">
+          <p class="eyebrow">00 · WHY THIS EXISTS</p>
+          <h2 id="why-memory-title">
+            From official records to responsible intelligence.
+          </h2>
+          <p>
+            Scout programmes involve safety, handovers, revisions, and decisions
+            that should not disappear between meetings or leaders.
+          </p>
+        </div>
+        <div class="context-grid">
+          <article>
+            <span>Today</span>
+            <h3>Scouts.Digital</h3>
+            <p>
+              The existing service our Scout group uses for official
+              administration and records.
+            </p>
+          </article>
+          <article>
+            <span>Tomorrow</span>
+            <h3>Intelligent scouting operations</h3>
+            <p>
+              A future intelligent operating layer for programme planning,
+              coordination, safety checks, and institutional memory.
+            </p>
+          </article>
+          <article>
+            <span>This prototype</span>
+            <h3>Bounded Memory Core</h3>
+            <p>
+              The bounded proof that specialist agents can hand work forward
+              while an adult controls what becomes trusted memory.
+            </p>
+          </article>
+        </div>
+        <p class="context-boundary">
+          <strong>Prototype boundary:</strong> fictional data only. No
+          connection to, scraping of, or modification of Scouts.Digital.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <form id="brief-form" class="panel">
+          <div class="panel-heading">
+            <span>01</span>
+            <div>
+              <h2>Fictional programme brief</h2>
+              <p>Nothing here should identify a real young person.</p>
+            </div>
+          </div>
+
+          <label>
+            Planning goal
+            <textarea id="question" maxlength="500" required>Plan a safe two-hour navigation evening for a fictional Scout troop.</textarea>
+          </label>
+
+          <label>
+            Fictional constraints
+            <textarea id="constraints" maxlength="1500">Twenty fictional Scouts, four adults, indoor fallback required, modest equipment.</textarea>
+          </label>
+
+          <label>
+            Public-source label
+            <input id="source-label" maxlength="120" value="Supplied navigation guidance" />
+          </label>
+
+          <label>
+            Supplied public text
+            <textarea id="source-text" class="source" maxlength="6000" required>Navigation activities should match the experience of participants. Leaders should assess the location and weather before the activity. Participants should understand how to summon help and what to do if separated. A suitable indoor alternative should be prepared when conditions may change.</textarea>
+          </label>
+
+          <button id="submit-button" type="submit">Run Pathfinder</button>
+          <p id="form-message" class="message" role="status"></p>
+        </form>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <span>02</span>
+            <div>
+              <h2>Structured agent relays</h2>
+              <p>Pathfinder grounds, Programme Builder proposes, Duty Checker tests.</p>
+            </div>
+          </div>
+
+          <div id="empty-result" class="empty-state">
+            <div class="compass">✦</div>
+            <h3>No memory event yet</h3>
+            <p>Run the fictional brief to create the first auditable task.</p>
+          </div>
+
+          <div id="task-result" class="task-result" hidden>
+            <div class="result-meta">
+              <span id="task-status" class="pill"></span>
+              <code id="task-id"></code>
+            </div>
+            <p id="task-lineage" class="lineage" hidden></p>
+            <h3 id="task-question"></h3>
+            <ol id="events-list"></ol>
+
+            <section id="adult-review" class="adult-review">
+              <div class="review-heading">
+                <span>Adult gate</span>
+                <strong>Nothing is trusted until you decide.</strong>
+              </div>
+              <label>
+                Decision note
+                <textarea
+                  id="decision-feedback"
+                  maxlength="1000"
+                  placeholder="Required when rejecting or requesting revision."
+                ></textarea>
+              </label>
+              <div class="decision-actions">
+                <button type="button" data-verdict="approved">Approve</button>
+                <button type="button" class="warning" data-verdict="revision">
+                  Request revision
+                </button>
+                <button type="button" class="danger" data-verdict="rejected">
+                  Reject
+                </button>
+              </div>
+              <p id="decision-message" class="message" role="status"></p>
+            </section>
+
+            <section id="decision-result" class="decision-result" hidden>
+              <span id="decision-verdict" class="pill"></span>
+              <p id="decision-feedback-result"></p>
+              <small id="decision-trust-result"></small>
+              <button id="revision-button" class="warning" type="button" hidden>
+                Run revised relay
+              </button>
+            </section>
+
+            <button id="reload-button" class="secondary" type="button">
+              Reload stored task
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel recall-panel">
+        <div class="panel-heading">
+          <span>03</span>
+          <div>
+            <h2>Approved memory recall</h2>
+            <p>Searches vectors, but returns only adult-approved evidence.</p>
+          </div>
+        </div>
+        <form id="recall-form" class="recall-form">
+          <label>
+            Ask approved memory
+            <input
+              id="recall-query"
+              maxlength="500"
+              required
+              value="What should leaders assess before navigation?"
+            />
+          </label>
+          <button id="recall-button" type="submit">Search approved memory</button>
+        </form>
+        <p id="recall-message" class="message" role="status"></p>
+        <div id="recall-summary" class="recall-summary" hidden>
+          <span id="recall-model" class="model-label"></span>
+          <ol id="recall-list" class="recall-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Prototype v0.7.0</span>
+      <span>Fictional data · Adult control · No Scouts.Digital connection</span>
+      <span>Independent prototype; no Scouting organisation affiliation</span>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

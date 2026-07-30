@@ -1,0 +1,81 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Transform": "AWS::Serverless-2016-10-31",
+  "Description": "Cost-bounded Bounded Memory Core hackathon demo.",
+  "Parameters": {
+    "DatabaseUrl": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "CockroachDB connection string for the private scoutos_app user."
+    },
+    "CockroachCaCertBase64": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "Base64-encoded CockroachDB root CA certificate."
+    }
+  },
+  "Resources": {
+    "BoundedMemoryCoreFunction": {
+      "Type": "AWS::Serverless::Function",
+      "Properties": {
+        "FunctionName": "bounded-memory-core-demo",
+        "Description": "Human-governed agent-memory hackathon prototype for scouting.",
+        "CodeUri": "../../app/dist/",
+        "Handler": "index.handler",
+        "Runtime": "nodejs22.x",
+        "Architectures": [
+          "x86_64"
+        ],
+        "MemorySize": 256,
+        "Timeout": 15,
+        "ReservedConcurrentExecutions": 1,
+        "Environment": {
+          "Variables": {
+            "PERSISTENCE_DRIVER": "cockroach",
+            "EMBEDDING_DRIVER": "deterministic",
+            "DATABASE_URL": {
+              "Ref": "DatabaseUrl"
+            },
+            "COCKROACH_CA_CERT_BASE64": {
+              "Ref": "CockroachCaCertBase64"
+            }
+          }
+        },
+        "FunctionUrlConfig": {
+          "AuthType": "NONE"
+        },
+        "Policies": [
+          "AWSLambdaBasicExecutionRole"
+        ]
+      }
+    },
+    "BoundedMemoryCoreLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "DeletionPolicy": "Delete",
+      "UpdateReplacePolicy": "Delete",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${BoundedMemoryCoreFunction}"
+        },
+        "RetentionInDays": 3
+      }
+    }
+  },
+  "Outputs": {
+    "FunctionUrl": {
+      "Description": "Public hackathon demo URL.",
+      "Value": {
+        "Fn::GetAtt": [
+          "BoundedMemoryCoreFunctionUrl",
+          "FunctionUrl"
+        ]
+      }
+    },
+    "FunctionName": {
+      "Description": "Lambda function name.",
+      "Value": {
+        "Ref": "BoundedMemoryCoreFunction"
+      }
+    }
+  }
+}
